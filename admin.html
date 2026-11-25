@@ -129,6 +129,25 @@
                 <p id="noOrdersMsg" style="text-align: center; padding: 20px; color: #777; display: none;">No orders yet. Book a delivery on the main site!</p>
             </div>
 
+            <div id="errandsContainer" class="table-container" style="display: none; margin-top: 20px;">
+    <h2 style="margin-bottom: 15px;">Live Errands</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tracking #</th>
+                <th>Phone</th>
+                <th>Errand Type</th>
+                <th>Dropoff</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="errandsTableBody">
+            <!-- JS injects errands here -->
+        </tbody>
+    </table>
+    <p id="noErrandsMsg" style="text-align: center; padding: 20px; color: #777; display: none;">No errands yet.</p>
+</div>
+
             <!-- MESSAGES TABLE (Hidden by default) -->
 <div id="messagesContainer" class="table-container" style="display: none; margin-top: 20px;">
     <h2 style="margin-bottom: 15px;">Customer Inbox</h2>

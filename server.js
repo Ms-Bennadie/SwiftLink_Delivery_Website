@@ -1,7 +1,11 @@
-const express = require('express');
-const cors = require('cors');
-const { MongoClient } = require('mongodb');
-require('dotenv').config(); // Loads the .env file
+import express from 'express';
+import cors from 'cors';
+import { MongoClient } from 'mongodb';
+import'dotenv/config'; // Loads the .env file
+
+//@ts-ignore
+import paystackPkg from 'paystack-api';
+const paystack = paystackPkg(process.env.PAYSTACK_SECRET_KEY);
 
 const app = express();
 const PORT = 3000;
@@ -22,6 +26,22 @@ async function connectDB() {
         
         const db = client.db('SwiftLink'); // Database name
         ordersCollection = db.collection('orders'); // Collection name
+        //You might have othe collections here like errands
+app.get('/admin/errands', async (req, res) => {
+    try {
+        const db = client.db('SwiftLink');
+        const errands = await db.collection('errands').find().sort({ createdAt: -1 }).toArray();
+        res.json({ success: true, errands: errands });
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Server error" });
+    }
+});
+
+        // Start the server only aafter connection is succesful
+        app.listen(PORT, () => {
+    console.log(`✅ SwiftLink Server is running on http://localhost:${PORT}`);
+});
+
     } catch (error) {
         console.error("❌ Database connection failed:", error);
     }
@@ -56,13 +76,27 @@ app.post('/book-delivery', async (req, res) => {
 app.get('/track/:trackingNumber', async (req, res) => {
     const trackingNum = req.params.trackingNumber;
     
-    // Find in REAL Database
-    const order = await ordersCollection.findOne({ trackingNumber: trackingNum });
+    try {
+        const db = client.db('SwiftLink');
+        let order = null;
 
-    if (order) {
-        res.json({ success: true, order: order });
-    } else {
-        res.json({ success: false, message: "Not found" });
+        // Check if it's an Errand (starts with ER-)
+        if (trackingNum.startsWith('ER-')) {
+            order = await db.collection('errands').findOne({ trackingNumber: trackingNum });
+        } 
+        // Otherwise, check standard Orders (starts with SW-)
+        else {
+            order = await db.collection('orders').findOne({ trackingNumber: trackingNum });
+        }
+
+        if (order) {
+            res.json({ success: true, order: order });
+        } else {
+            res.json({ success: false, message: "Not found" });
+        }
+    } catch (error) {
+        console.error("Tracking Error:", error);
+        res.status(500).json({ success: false, message: "Server error" });
     }
 });
 
@@ -93,23 +127,30 @@ app.post('/admin/update-status', async (req, res) => {
 
 // --- VERIFY PAYMENT & SAVE TO DATABASE ---
 app.post('/verify-payment', async (req, res) => {
-    const { reference, formData } = req.body;
+    const { reference } = req.body;
 
     try {
         // 1. Verify the payment with Paystack
         const response = await paystack.transaction.verify({ reference: reference });
 
         if (response.status && response.data.status === 'success') {
+
+            const db = client.db('SwiftLink');
+            const ordersCollection = db.collection('orders');
+
+            // Get data from Paystack metadata
+              const meta = response.data.metadata || {};
+
             // 2. Payment is real! Save to MongoDB
             const newOrder = {
                 trackingNumber: reference,
                 status: "Paid & Order Received", // Updated status
                 location: "Awaiting Rider Assignment",
-                pickup: formData.pickup,
-                dropoff: formData.dropoff,
-                phone: formData.phone,
-                parcel: formData.parcel,
-                type: formData.deliveryType,
+                pickup: meta.pickup || "Unknown",
+                dropoff: meta.dropoff || "Unknown",
+                phone: meta.phone || "Unknown",
+                parcel: meta.parcel || "Unknown",
+                type: meta.deliveryType || "Standard",
                 amountPaid: response.data.amount / 100, // Convert back to GHS
                 createdAt: new Date()
             };
@@ -169,15 +210,22 @@ app.get('/admin/messages', async (req, res) => {
 // --- ERRAND PAYMENT ENDPOINT ---
 app.post('/initialize-errand', async (req, res) => {
     const { email, amount, formData } = req.body;
+
+    // 🚨 ADD THIS CHECK: Stop the crash if formData is missing
+    if (!formData) {
+        console.log("❌ Error: Form data is missing from the request.");
+        return res.status(400).json({ success: false, message: "Form data missing" });
+    }
+
     const amountInPesewas = amount * 100; 
-    const trackingNumber = 'ER-' + Math.floor(1000 + Math.random() * 9000); // ER = Errand
+    const trackingNumber = 'ER-' + Math.floor(1000 + Math.random() * 9000); 
 
     try {
         const response = await paystack.transaction.initialize({
             email: email,
             amount: amountInPesewas,
             reference: trackingNumber,
-            callback_url: 'http://127.0.0.1:5500/index.html?payment=success&type=errand', // Notice the type=errand
+            callback_url: 'http://127.0.0.1:5500/index.html?payment=success&type=errand',
             metadata: {
                 type: "Errand",
                 errandType: formData.errandType,
@@ -201,23 +249,26 @@ app.post('/initialize-errand', async (req, res) => {
 
 // --- VERIFY ERRAND & SAVE ---
 app.post('/verify-errand', async (req, res) => {
-    const { reference, formData } = req.body;
+    const { reference } = req.body;
 
     try {
         const response = await paystack.transaction.verify({ reference: reference });
 
         if (response.status && response.data.status === 'success') {
             const db = client.db('SwiftLink');
-            const errandsCollection = db.collection('errands'); // New collection!
+            const errandsCollection = db.collection('errands'); 
+
+            // 🚨 THE FIX: Use formData if it exists, otherwise pull from Paystack's metadata
+            const meta = response.data.metadata || {};
 
             const newErrand = {
                 trackingNumber: reference,
                 status: "Errand Paid & Pending",
-                errandType: formData.errandType,
-                details: formData.details,
-                pickup: formData.pickup,
-                dropoff: formData.dropoff,
-                phone: formData.phone,
+                errandType: meta.errandType || "Custom",
+                details: meta.details || "Unknown",
+                pickup: meta.pickup || "Unknown", //Safe fallback
+                dropoff: meta.dropoff || "Unknown", //Safe fallback
+                phone: meta.phone || "Unknown", //Safe fallback
                 amountPaid: response.data.amount / 100,
                 createdAt: new Date()
             };
@@ -230,17 +281,12 @@ app.post('/verify-errand', async (req, res) => {
             res.json({ success: false, message: "Payment not successful" });
         }
     } catch (error) {
+        console.error("Errand Verification Error:", error);
         res.status(500).json({ success: false, message: "Server error" });
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`✅ SwiftLink Server is running on http://localhost:${PORT}`);
-});
-
 // --- PAYMENT ENDPOINT ---
-const paystack = require('paystack-api')(process.env.PAYSTACK_SECRET_KEY);
-
 app.post('/initialize-payment', async (req, res) => {
     const { email, amount, formData } = req.body;
     

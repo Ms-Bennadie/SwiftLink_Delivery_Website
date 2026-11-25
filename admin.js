@@ -104,15 +104,21 @@ async function updateStatus(trackingNumber, newStatus) {
 function showTab(tabName) {
     const ordersDiv = document.getElementById('ordersContainer');
     const messagesDiv = document.getElementById('messagesContainer');
+    const errandsDiv = document.getElementById('errandsContainer');
+
+    ordersDiv.style.display = 'none';
+    messagesDiv.style.display = 'none';
+    errandsDiv.style.display = 'none';
 
     if (tabName === 'orders') {
         ordersDiv.style.display = 'block';
-        messagesDiv.style.display = 'none';
-        loadOrders(); // Refresh orders
+        loadOrders();
     } else if (tabName === 'messages') {
-        ordersDiv.style.display = 'none';
         messagesDiv.style.display = 'block';
-        loadMessages(); // Load messages
+        loadMessages();
+    } else if (tabName === 'errands') {
+        errandsDiv.style.display = 'block';
+        loadErrands();
     }
 }
 
@@ -147,5 +153,35 @@ async function loadMessages() {
         }
     } catch (error) {
         console.error("Error loading messages:", error);
+    }
+}
+
+async function loadErrands() {
+    try {
+        const response = await fetch('http://localhost:3000/admin/errands');
+        const result = await response.json();
+
+        const tableBody = document.getElementById('errandsTableBody');
+        const noMsg = document.getElementById('noErrandsMsg');
+        tableBody.innerHTML = '';
+
+        if (result.success && result.errands.length > 0) {
+            noMsg.style.display = 'none';
+            result.errands.forEach(errand => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${errand.trackingNumber}</strong></td>
+                    <td>${errand.phone}</td>
+                    <td>${errand.errandType}</td>
+                    <td>${errand.dropoff}</td>
+                    <td><span style="color: var(--primary-color); font-weight: bold;">${errand.status}</span></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        } else {
+            noMsg.style.display = 'block';
+        }
+    } catch (error) {
+        console.error("Error loading errands:", error);
     }
 }

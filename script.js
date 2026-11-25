@@ -240,13 +240,13 @@ const urlParams = new URLSearchParams(window.location.search);
 const paymentType = urlParams.get('type');
 
 if (paymentType === 'errand' && paymentStatus === 'success') {
-    const savedErrandData = JSON.parse(localStorage.getItem('pendingErrand'));
+    
     
     // Send to verify-errand route instead of verify-payment
     fetch('http://localhost:3000/verify-errand', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reference: trackingNum, formData: savedErrandData })
+        body: JSON.stringify({ reference: trackingNum})
     })
     .then(res => res.json())
     .then(result => {
