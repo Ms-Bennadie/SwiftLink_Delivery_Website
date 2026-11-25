@@ -166,6 +166,73 @@ app.get('/admin/messages', async (req, res) => {
     }
 });
 
+// --- ERRAND PAYMENT ENDPOINT ---
+app.post('/initialize-errand', async (req, res) => {
+    const { email, amount, formData } = req.body;
+    const amountInPesewas = amount * 100; 
+    const trackingNumber = 'ER-' + Math.floor(1000 + Math.random() * 9000); // ER = Errand
+
+    try {
+        const response = await paystack.transaction.initialize({
+            email: email,
+            amount: amountInPesewas,
+            reference: trackingNumber,
+            callback_url: 'http://127.0.0.1:5500/index.html?payment=success&type=errand', // Notice the type=errand
+            metadata: {
+                type: "Errand",
+                errandType: formData.errandType,
+                details: formData.details,
+                pickup: formData.pickup,
+                dropoff: formData.dropoff,
+                phone: formData.phone
+            }
+        });
+
+        if (response.status) {
+            res.json({ success: true, authorization_url: response.data.authorization_url });
+        } else {
+            res.json({ success: false, message: "Payment initialization failed" });
+        }
+    } catch (error) {
+        console.error("Paystack Error:", error);
+        res.status(500).json({ success: false, message: "Server error" });
+    }
+});
+
+// --- VERIFY ERRAND & SAVE ---
+app.post('/verify-errand', async (req, res) => {
+    const { reference, formData } = req.body;
+
+    try {
+        const response = await paystack.transaction.verify({ reference: reference });
+
+        if (response.status && response.data.status === 'success') {
+            const db = client.db('SwiftLink');
+            const errandsCollection = db.collection('errands'); // New collection!
+
+            const newErrand = {
+                trackingNumber: reference,
+                status: "Errand Paid & Pending",
+                errandType: formData.errandType,
+                details: formData.details,
+                pickup: formData.pickup,
+                dropoff: formData.dropoff,
+                phone: formData.phone,
+                amountPaid: response.data.amount / 100,
+                createdAt: new Date()
+            };
+
+            await errandsCollection.insertOne(newErrand);
+            console.log(`🛵 ERRAND VERIFIED & SAVED: ${reference}`);
+
+            res.json({ success: true, trackingNumber: reference });
+        } else {
+            res.json({ success: false, message: "Payment not successful" });
+        }
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Server error" });
+    }
+});
 
 app.listen(PORT, () => {
     console.log(`✅ SwiftLink Server is running on http://localhost:${PORT}`);

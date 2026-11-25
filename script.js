@@ -184,3 +184,75 @@ if (contactForm) {
         }
     });
 }
+
+// --- ERRAND FORM SUBMISSION ---
+const errandForm = document.getElementById('errandForm');
+
+if (errandForm) {
+    errandForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            errandType: document.getElementById('errandType').value,
+            details: document.getElementById('errandDetails').value,
+            pickup: document.getElementById('errandPickup').value,
+            dropoff: document.getElementById('errandDropoff').value,
+            phone: document.getElementById('errandPhone').value
+        };
+
+        const email = document.getElementById('errandEmail').value;
+        
+        // Errand flat fee (e.g., 70 GHS)
+        let amount = 70; 
+
+        const submitBtn = this.querySelector('button');
+        submitBtn.innerText = "Redirecting to Pay...";
+        submitBtn.disabled = true;
+
+        try {
+            const response = await fetch('http://localhost:3000/initialize-errand', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, amount, formData })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                // Save to local storage so we can retrieve it after payment
+                localStorage.setItem('pendingErrand', JSON.stringify(formData));
+                window.location.href = result.authorization_url;
+            } else {
+                alert("Failed to start payment.");
+                submitBtn.innerText = "Submit & Pay";
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Cannot connect to server.");
+        }
+    });
+}
+
+// --- HANDLE ERRAND PAYMENT RETURN ---
+// Add this inside your existing window.addEventListener('DOMContentLoaded') block
+const urlParams = new URLSearchParams(window.location.search);
+const paymentType = urlParams.get('type');
+
+if (paymentType === 'errand' && paymentStatus === 'success') {
+    const savedErrandData = JSON.parse(localStorage.getItem('pendingErrand'));
+    
+    // Send to verify-errand route instead of verify-payment
+    fetch('http://localhost:3000/verify-errand', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reference: trackingNum, formData: savedErrandData })
+    })
+    .then(res => res.json())
+    .then(result => {
+        if(result.success) {
+            alert(`Errand Confirmed!\n\nYour Tracking Number is: ${result.trackingNumber}`);
+            localStorage.removeItem('pendingErrand');
+        }
+    });
+}

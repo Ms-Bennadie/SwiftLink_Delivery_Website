@@ -78,6 +78,53 @@
         </div>
     </section>
 
+<!-- ERRAND REQUEST SECTION -->
+<section id="errands" class="section bg-light">
+    <h2 class="section-title">Run an Errand for Me</h2>
+    <p style="text-align: center; margin-bottom: 20px; color: #666;">Need someone to buy something, pick up laundry, or run a quick task? We've got you.</p>
+    
+    <div class="form-container">
+        <form id="errandForm">
+            <div class="input-group">
+                <label for="errandType">What do you need done?</label>
+                <select id="errandType" required>
+                    <option value="buy">Buy and Deliver (e.g., Market)</option>
+                    <option value="pickup">Pick up and Drop off (e.g., Laundry)</option>
+                    <option value="queue">Queue for me (e.g., Bank, Event)</option>
+                    <option value="custom">Custom Errand</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="errandDetails">Describe the errand</label>
+                <textarea id="errandDetails" rows="3" placeholder="e.g., Please buy 2 loaves of bread from the bakery on Main St." required></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="errandPickup">Where should the rider start/go?</label>
+                <input type="text" id="errandPickup" placeholder="Enter location (e.g., Madina Market)" required>
+            </div>
+
+            <div class="input-group">
+                <label for="errandDropoff">Where should the rider bring it?</label>
+                <input type="text" id="errandDropoff" placeholder="Enter your delivery address" required>
+            </div>
+
+            <div class="input-group">
+                <label for="errandPhone">Your Phone Number</label>
+                <input type="tel" id="errandPhone" placeholder="e.g., 0537562248" required>
+            </div>
+
+            <div class="input-group">
+                <label for="errandEmail">Email Address (For Receipt)</label>
+                <input type="email" id="errandEmail" placeholder="Enter your email" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Submit & Pay</button>
+        </form>
+    </div>
+</section>
+
     <!-- 3. Track Your Parcel -->
     <section id="track" class="section bg-light">
         <h2 class="section-title">Track Your Parcel</h2>
@@ -178,12 +225,6 @@ With our operational base in Dawhenya, we are working towards making delivery se
             <div class="footer-logo">
                 <h2>Swift<span>Link</span></h2>
                 <p>Fast. Safe. Reliable.</p>
-            </div>
-            <div class="payment-options">
-                <h3>Payment Options</h3>
-                <p><i class="fas fa-mobile-alt"></i> Mobile Money</p>
-                <p><i class="fas fa-credit-card"></i> Card</p>
-                <p><i class="fas fa-money-bill-wave"></i> Cash on Delivery</p>
             </div>
         </div>
         <div class="footer-bottom">
