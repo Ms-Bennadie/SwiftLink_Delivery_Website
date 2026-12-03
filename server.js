@@ -225,7 +225,7 @@ app.post('/initialize-errand', async (req, res) => {
             email: email,
             amount: amountInPesewas,
             reference: trackingNumber,
-            callback_url: 'http://127.0.0.1:5500/index.html?payment=success&type=errand',
+            callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand',
             metadata: {
                 type: "Errand",
                 errandType: formData.errandType,
@@ -299,7 +299,7 @@ app.post('/initialize-payment', async (req, res) => {
             email: email,
             amount: amountInPesewas,
             reference: trackingNumber,
-            callback_url: 'http://127.0.0.1:5500/index.html?payment=success', // Redirects here after payment
+            callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand', // Redirects here after payment
             metadata: {
                 pickup: formData.pickup,
                 dropoff: formData.dropoff,
