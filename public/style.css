@@ -206,3 +206,7 @@ footer {
     .footer-content { flex-direction: column; gap: 20px; }
     .track-container { flex-direction: column; }
 }
+.socials a:hover i {
+    color: var(--primary-color); /* Turns orange on hover */
+    transform: scale(1.1); /* Makes the icon pop slightly */
+}
