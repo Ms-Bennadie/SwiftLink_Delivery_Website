@@ -12,6 +12,7 @@ const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static('public'));
 
 // --- DATABASE CONNECTION ---
 const uri = process.env.MONGODB_URI;
@@ -225,7 +226,8 @@ app.post('/initialize-errand', async (req, res) => {
             email: email,
             amount: amountInPesewas,
             reference: trackingNumber,
-            callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand',
+            /*callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand',*/
+            callback_url: 'http://localhost:3000/index.html?payment=success&type=errand',
             metadata: {
                 type: "Errand",
                 errandType: formData.errandType,
@@ -299,7 +301,8 @@ app.post('/initialize-payment', async (req, res) => {
             email: email,
             amount: amountInPesewas,
             reference: trackingNumber,
-            callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand', // Redirects here after payment
+            /*callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand',*/ // Redirects here after payment
+            callback_url: 'http://localhost:3000/index.html?payment=success&type=errand',
             metadata: {
                 pickup: formData.pickup,
                 dropoff: formData.dropoff,
@@ -319,3 +322,5 @@ app.post('/initialize-payment', async (req, res) => {
         res.status(500).json({ success: false, message: "Server error" });
     }
 });
+
+/*module.exports = app; */
