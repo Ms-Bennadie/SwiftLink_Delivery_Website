@@ -243,7 +243,8 @@ app.post('/initialize-errand', async (req, res) => {
             amount: amountInPesewas,
             reference: trackingNumber,
             /*callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand',*/
-            callback_url: 'http://localhost:3000/index.html?payment=success&type=errand',
+            /*callback_url: 'http://localhost:3000/index.html?payment=success&type=errand',*/
+            callback_url: 'https://swiftlink-delivery-website.onrender.com/index.html?payment=success&type=errand',
             metadata: {
                 type: "Errand",
                 errandType: formData.errandType,
@@ -318,7 +319,8 @@ app.post('/initialize-payment', async (req, res) => {
             amount: amountInPesewas,
             reference: trackingNumber,
             /*callback_url: 'http://127.0.0.1:5500/public/index.html?payment=success&type=errand',*/ // Redirects here after payment
-            callback_url: 'http://localhost:3000/index.html?payment=success&type=errand',
+            /*callback_url: 'http://localhost:3000/index.html?payment=success&type=errand',*/
+             callback_url: 'https://swiftlink-delivery-website.onrender.com/index.html?payment=success',
             metadata: {
                 pickup: formData.pickup,
                 dropoff: formData.dropoff,
