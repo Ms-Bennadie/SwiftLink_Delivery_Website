@@ -43,7 +43,7 @@ if (deliveryForm) {
         submitBtn.disabled = true;
 
         try {
-            const response = await fetch('http://localhost:3000/initialize-payment', {
+            const response = await fetch('https://swiftlink-delivery-website.onrender.com/initialize-payment', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, amount, formData })
@@ -85,7 +85,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         const savedFormData = JSON.parse(localStorage.getItem('pendingOrder'));
         
         try {
-            const response = await fetch('http://localhost:3000/verify-payment', {
+            const response = await fetch('https://swiftlink-delivery-website.onrender.com/verify-payment', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ reference: trackingNum, formData: savedFormData })
@@ -109,7 +109,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         const savedErrandData = JSON.parse(localStorage.getItem('pendingErrand'));
 
         try {
-            const response = await fetch('http://localhost:3000/verify-errand', {
+            const response = await fetch('https://swiftlink-delivery-website.onrender.com/verify-errand', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ reference: trackingNum, formData: savedErrandData })
@@ -143,7 +143,7 @@ async function trackParcel() {
     resultDiv.innerHTML = `<p><i class="fas fa-spinner fa-spin"></i> Searching for parcel...</p>`;
 
     try {
-        const response = await fetch(`http://localhost:3000/track/${trackingNumber}`);
+        const response = await fetch(`https://swiftlink-delivery-website.onrender.com/track/${trackingNumber}`);
         
         if (!response.ok) {
             throw new Error("Order not found");
@@ -196,7 +196,7 @@ if (contactForm) {
         const message = document.getElementById('contactMessage').value;
 
         try {
-            const response = await fetch('http://localhost:3000/contact', {
+            const response = await fetch('https://swiftlink-delivery-website.onrender.com/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, email, message })
@@ -242,7 +242,7 @@ if (errandForm) {
         submitBtn.disabled = true;
 
         try {
-            const response = await fetch('http://localhost:3000/initialize-errand', {
+            const response = await fetch('https://swiftlink-delivery-website.onrender.com/initialize-errand', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, amount, formData })

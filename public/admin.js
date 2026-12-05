@@ -23,7 +23,7 @@ function logout() {
 
 async function loadOrders() {
     try {
-        const response = await fetch('http://localhost:3000/admin/orders');
+        const response = await fetch('https://swiftlink-delivery-website.onrender.com/admin/orders');
         const result = await response.json();
 
         const tableBody = document.getElementById('ordersTableBody');
@@ -82,7 +82,7 @@ async function loadOrders() {
 
 async function updateStatus(trackingNumber, newStatus) {
     try {
-        const response = await fetch('http://localhost:3000/admin/update-status', {
+        const response = await fetch('https://swiftlink-delivery-website.onrender.com/admin/update-status', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
@@ -126,7 +126,7 @@ function showTab(tabName) {
 // --- LOAD MESSAGES (Replaces the old alert version) ---
 async function loadMessages() {
     try {
-        const response = await fetch('http://localhost:3000/admin/messages');
+        const response = await fetch('https://swiftlink-delivery-website.onrender.com/admin/messages');
         const result = await response.json();
 
         const tableBody = document.getElementById('messagesTableBody');
@@ -159,7 +159,7 @@ async function loadMessages() {
 
 async function loadErrands() {
     try {
-        const response = await fetch('http://localhost:3000/admin/errands');
+        const response = await fetch('https://swiftlink-delivery-website.onrender.com/admin/errands');
         const result = await response.json();
 
         const tableBody = document.getElementById('errandsTableBody');
