@@ -18,6 +18,7 @@ function logout() {
     document.getElementById('loginScreen').style.display = 'flex';
     document.getElementById('adminPassword').value = '';
     document.getElementById('loginError').style.display = 'none';
+    window.location.reload(); // Reload the page to reset any state
 }
 
 async function loadOrders() {

@@ -126,6 +126,19 @@ app.post('/admin/update-status', async (req, res) => {
     }
 });
 
+// --- ADMIN GET ERRANDS ENDPOINT ---
+app.get('/admin/errands', async (req, res) => {
+    try {
+        const db = client.db('SwiftLink');
+        // Get all errands, newest first
+        const errands = await db.collection('errands').find().sort({ createdAt: -1 }).toArray();
+        res.json({ success: true, errands: errands });
+    } catch (error) {
+        console.error("Error fetching errands:", error);
+        res.status(500).json({ success: false, message: "Server error" });
+    }
+});
+
 // --- VERIFY PAYMENT & SAVE TO DATABASE ---
 app.post('/verify-payment', async (req, res) => {
     const { reference } = req.body;

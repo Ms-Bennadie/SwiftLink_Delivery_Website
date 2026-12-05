@@ -16,7 +16,7 @@
         .login-box { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 350px; text-align: center; }
         
         /* Dashboard Layout */
-        #dashboardScreen { display: none; display: flex; height: 100vh; overflow: hidden; }
+        #dashboardScreen { display: none; height: 100vh; overflow: hidden; }
         
         /* Sidebar */
         .sidebar { width: 250px; background: var(--secondary-color); color: white; display: flex; flex-direction: column; padding: 20px 0; }
@@ -50,6 +50,107 @@
         .status-delivered { background: #55efc4; color: #00b894; }
         
         select { padding: 8px; border-radius: 5px; border: 1px solid #ccc; outline: none; }
+
+        /* --- MOBILE RESPONSIVENESS FOR ADMIN DASHBOARD --- */
+@media (max-width: 768px) {
+    /* keep login screen centered */
+    #loginScreen {
+        padding: 20px;
+    }
+    /* Stack everything vertically */
+    #dashboardScreen { 
+        flex-direction: column !important; 
+        height: 100vh;
+        overflow-y: auto; 
+    }
+
+    /* Turn the sidebar into a top navigation bar */
+    .sidebar { 
+        width: 100% !important; 
+        flex-direction: row !important; 
+        justify-content: flex-start !important;
+        align-items: center;
+        padding: 10px !important;
+        height: auto !important;
+        overflow-x: auto !important; /* Allows scrolling left/right */
+        white-space: nowrap;
+    }
+
+    .sidebar h2 { 
+        display: none !important; /* Hide logo on mobile */
+    }
+
+    .sidebar a { 
+        padding: 10px 15px !important; 
+        font-size: 0.85rem !important;
+        border-left: none !important; 
+        border-bottom: 3px solid transparent !important;
+        margin-right: 5px;
+    }
+
+    /* Highlight active tab on mobile */
+    .sidebar a.active { 
+        border-left: none !important;
+        border-bottom: 3px solid var(--primary-color) !important; 
+    }
+
+    /* Adjust main content */
+    .main-content { 
+        padding: 15px !important; 
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Stack the stat cards */
+    .stats-grid { 
+        grid-template-columns: 1fr !important; 
+        gap: 10px;
+    }
+
+    /* Make table text smaller and scrollable */
+    .table-container {
+        overflow-x: auto !important;
+    }
+    th, td { 
+        font-size: 0.8rem !important; 
+        padding: 10px 8px !important; 
+        white-space: nowrap;
+    }
+    
+    /* Adjust top header layout for mobile */
+.top-header { 
+    flex-direction: column !important; 
+    align-items: flex-start !important; 
+    gap: 15px !important; 
+}
+
+.top-header h1 { 
+    font-size: 1.5rem !important; 
+    width: 100%;
+}
+
+/* Create a row for the buttons */
+.top-header > div {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    width: 100%;
+    gap: 10px;
+}
+
+/* Make buttons share the space equally */
+.top-header button { 
+    flex: 1; /* This makes them equal width */
+    padding: 10px !important; 
+    font-size: 0.9rem !important; 
+    margin: 0 !important;
+}
+
+/* Override the inline margin on the refresh button */
+.top-header button[onclick="refreshCurrentTab()"] {
+    margin-right: 0 !important;}
+}
+
     </style>
 </head>
 <body>
@@ -79,9 +180,11 @@
         <div class="main-content">
             <div class="top-header">
                 <h1>Live Orders</h1>
-                <div>
-                    <button onclick="loadOrders()" style="background: var(--primary-color); margin-right: 10px;"><i class="fas fa-sync"></i> Refresh</button>
-                    <button onclick="logout()">Logout</button>
+                <div style="display: flex; gap: 10px;">
+        <button onclick="refreshCurrentTab()" style="background: var(--primary-color);">
+            <i class="fas fa-sync"></i> Refresh
+        </button>
+        <button onclick="logout()" style="background: #e74c3c;">Logout</button>            
                 </div>
             </div>
 

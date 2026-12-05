@@ -72,43 +72,58 @@ if (deliveryForm) {
 }
 
 // --- CHECK FOR PAYMENT SUCCESS ON PAGE LOAD ---
+// --- CHECK FOR PAYMENT SUCCESS ON PAGE LOAD ---
 window.addEventListener('DOMContentLoaded', async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const paymentStatus = urlParams.get('payment');
-    const trackingNum = urlParams.get('trxref'); // Paystack sends the reference here
+    const paymentType = urlParams.get('type'); // Added from the errand block
+    const trackingNum = urlParams.get('trxref'); 
 
-    if (paymentStatus === 'success' && trackingNum) {
-        // Show a loading message
-        alert("Payment successful! Finalizing your order...");
-
-        // Retrieve the saved form data from local storage
+    // 1. Handle normal deliveries
+    if (paymentType !== 'errand' && paymentStatus === 'success' && trackingNum) {
+        alert("Payment successful! Finalizing your delivery...");
         const savedFormData = JSON.parse(localStorage.getItem('pendingOrder'));
-
+        
         try {
-            // Tell the server to verify and save it
             const response = await fetch('http://localhost:3000/verify-payment', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    reference: trackingNum, 
-                    formData: savedFormData 
-                })
+                body: JSON.stringify({ reference: trackingNum, formData: savedFormData })
             });
-
             const result = await response.json();
-
             if (result.success) {
-                alert(`Order Confirmed!\n\nYour Tracking Number is: ${result.trackingNumber}\n\nPlease save this number to track your delivery.`);
-                localStorage.removeItem('pendingOrder'); // Clean up
+                alert(`Delivery Confirmed!\n\nTracking Number: ${result.trackingNumber}`);
+                localStorage.removeItem('pendingOrder');
             } else {
-                alert("Payment was successful, but we couldn't save your order. Please contact support.");
+                alert("Payment successful, but failed to save order.");
             }
         } catch (error) {
             console.error("Error:", error);
-            alert("Cannot connect to server.");
         }
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
 
-        // Clean the URL so the alert doesn't pop up again on refresh
+    // 2. Handle Errands (Merged from the second block)
+    if (paymentType === 'errand' && paymentStatus === 'success' && trackingNum) {
+        alert("Payment successful! Finalizing your errand...");
+        const savedErrandData = JSON.parse(localStorage.getItem('pendingErrand'));
+
+        try {
+            const response = await fetch('http://localhost:3000/verify-errand', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reference: trackingNum, formData: savedErrandData })
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert(`Errand Confirmed!\n\nTracking Number: ${result.trackingNumber}`);
+                localStorage.removeItem('pendingErrand');
+            } else {
+                alert("Payment successful, but failed to save errand.");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+        }
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 });
@@ -247,29 +262,6 @@ if (errandForm) {
         } catch (error) {
             console.error("Error:", error);
             alert("Cannot connect to server.");
-        }
-    });
-}
-
-// --- HANDLE ERRAND PAYMENT RETURN ---
-// Add this inside your existing window.addEventListener('DOMContentLoaded') block
-const urlParams = new URLSearchParams(window.location.search);
-const paymentType = urlParams.get('type');
-
-if (paymentType === 'errand' && paymentStatus === 'success') {
-    
-    
-    // Send to verify-errand route instead of verify-payment
-    fetch('http://localhost:3000/verify-errand', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reference: trackingNum})
-    })
-    .then(res => res.json())
-    .then(result => {
-        if(result.success) {
-            alert(`Errand Confirmed!\n\nYour Tracking Number is: ${result.trackingNumber}`);
-            localStorage.removeItem('pendingErrand');
         }
     });
 }
