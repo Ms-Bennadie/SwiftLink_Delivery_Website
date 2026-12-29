@@ -23,7 +23,7 @@ const client = new MongoClient(uri);
 
 let ordersCollection; // This will hold our database collection
 let adminsCollection;
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 async function connectDB() {
     try {
