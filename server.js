@@ -22,6 +22,8 @@ const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 
 let ordersCollection; // This will hold our database collection
+let adminsCollection;
+const crypto = require('crypto');
 
 async function connectDB() {
     try {
@@ -29,12 +31,10 @@ async function connectDB() {
         console.log("✅ Connected to MongoDB Atlas!");
         
         const db = client.db('SwiftLink'); // Database name
-        ordersCollection = db.collection('orders'); // Collection name
+        ordersCollection = db.collection('orders'); 
+        adminsCollection = db.collection('admins');// Collection name
         //You might have other collections here like errands
 // --- ADMIN AUTH SETUP (Native MongoDB) ---
-const crypto = require('crypto');
-const adminsCollection = db.collection('admins');
-
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
