@@ -164,6 +164,57 @@ app.get('/admin/errands', async (req, res) => {
 }
 connectDB();
 
+// --- RIDER & VENDOR ENDPOINTS ---
+app.post('/api/riders', async (req, res) => {
+  try {
+    const { name, phone, email, vehicle, location, notes } = req.body;
+    if (!name || !phone || !email) {
+      return res.status(400).json({ message: 'Name, phone, and email are required' });
+    }
+
+    const db = client.db('SwiftLink');
+    await db.collection('riders').insertOne({
+      name,
+      phone,
+      email,
+      vehicle,
+      location,
+      notes,
+      createdAt: new Date()
+    });
+
+    res.json({ success: true, message: 'Rider application submitted!' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+app.post('/api/vendors', async (req, res) => {
+  try {
+    const { businessName, ownerName, phone, email, location, description } = req.body;
+    if (!businessName || !phone || !email) {
+      return res.status(400).json({ message: 'Business name, phone, and email are required' });
+    }
+
+    const db = client.db('SwiftLink');
+    await db.collection('vendors').insertOne({
+      businessName,
+      ownerName,
+      phone,
+      email,
+      location,
+      description,
+      createdAt: new Date()
+    });
+
+    res.json({ success: true, message: 'Vendor application submitted!' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // --- CUSTOMER ENDPOINTS ---
 
 app.post('/book-delivery', async (req, res) => {
