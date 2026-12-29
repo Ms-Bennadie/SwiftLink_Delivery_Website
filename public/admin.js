@@ -1,16 +1,27 @@
-const ADMIN_PASSWORD = "swiftlink123"; 
+async function login() {
+  const passwordInput = document.getElementById('adminPassword').value;
+  const errorMsg = document.getElementById('loginError');
 
-function login() {
-    const passwordInput = document.getElementById('adminPassword').value;
-    const errorMsg = document.getElementById('loginError');
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: passwordInput })
+    });
 
-    if (passwordInput === ADMIN_PASSWORD) {
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('dashboardScreen').style.display = 'flex'; // Changed to flex for the layout
-        loadOrders();
+    const data = await res.json();
+
+    if (res.ok) {
+      errorMsg.style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboardScreen').style.display = 'flex'; // Changed to flex for the layout
+      loadOrders();
     } else {
-        errorMsg.style.display = 'block';
+      errorMsg.style.display = 'block';
     }
+  } catch (err) {
+    errorMsg.style.display = 'block';
+  }
 }
 
 function logout() {
