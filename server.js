@@ -114,7 +114,7 @@ app.post('/api/admin/forgot-password', async (req, res) => {
 app.post('/api/admin/reset-password', async (req, res) => {
   try {
     const { token, newPassword } = req.body;
-    if (!token  !newPassword  newPassword.length < 4) {
+    if (!token || !newPassword || newPassword.length < 4) {
       return res.status(400).json({ message: 'Invalid token or password too short' });
     }
 
@@ -133,8 +133,8 @@ app.post('/api/admin/reset-password', async (req, res) => {
     const newHash = hashPassword(newPassword);
     await adminsCollection.updateOne(
       { key: 'main_admin' },
-      { $set: { passwordHash: newHash }, $unset: { resetToken: '', resetTokenExpires: '' } }
-    );
+      { $set: { passwordHash: newHash }, $unset: { resetToken: '', resetTokenExpires: '' }}
+     );
 
     res.json({ success: true, message: 'Password updated permanently!' });
   } catch (err) {
@@ -153,7 +153,7 @@ app.get('/admin/errands', async (req, res) => {
     }
 });
 
-        // Start the server only aafter connection is succesful
+        // Start the server only aafter connection is successful
         app.listen(PORT, () => {
     console.log(`✅ SwiftLink Server is running on http://localhost:${PORT}`);
 });
