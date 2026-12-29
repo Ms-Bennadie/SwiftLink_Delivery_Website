@@ -30,7 +30,119 @@ async function connectDB() {
         
         const db = client.db('SwiftLink'); // Database name
         ordersCollection = db.collection('orders'); // Collection name
-        //You might have othe collections here like errands
+        //You might have other collections here like errands
+// --- ADMIN AUTH SETUP (Native MongoDB) ---
+const crypto = require('crypto');
+const adminsCollection = db.collection('admins');
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, stored) {
+  const [salt, key] = stored.split(':');
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+  return crypto.timingSafeEqual(Buffer.from(key, 'hex'), Buffer.from(hash, 'hex'));
+}
+
+async function getAdminDoc() {
+  let admin = await adminsCollection.findOne({ key: 'main_admin' });
+  if (!admin) {
+    const hashed = hashPassword('swiftlink123');
+    const result = await adminsCollection.insertOne({
+      key: 'main_admin',
+      passwordHash: hashed,
+      createdAt: new Date()
+    });
+    admin = await adminsCollection.findOne({ _id: result.insertedId });
+  }
+  return admin;
+}
+
+// POST /api/admin/login
+app.post('/api/admin/login', async (req, res) => {
+  try {
+    const { password } = req.body;
+    const admin = await getAdminDoc();
+    if (!password || !verifyPassword(password, admin.passwordHash)) {
+      return res.status(401).json({ message: 'Invalid password' });
+    }
+    res.json({ success: true, message: 'Logged in' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// POST /api/admin/forgot-password
+app.post('/api/admin/forgot-password', async (req, res) => {
+  try {
+    const { recoveryKey } = req.body;
+    const admin = await getAdminDoc();
+
+    const expectedKey = process.env.ADMIN_RECOVERY_KEY || 'swiftlink123';
+    const isMatch =
+      recoveryKey === expectedKey ||
+      (recoveryKey && verifyPassword(recoveryKey, admin.passwordHash));
+
+    if (!isMatch) {
+      return res.status(401).json({ message: 'Invalid recovery key' });
+    }
+
+    const rawToken = crypto.randomBytes(24).toString('hex');
+    const hashedToken = crypto.createHash('sha256').update(rawToken).digest('hex');
+
+    await adminsCollection.updateOne(
+      { key: 'main_admin' },
+      { $set: { resetToken: hashedToken, resetTokenExpires: Date.now() + 15 * 60 * 1000 } }
+    );
+
+    res.json({
+      success: true,
+      token: rawToken,
+      resetUrl: `/admin-reset-password.html?token=${rawToken}`
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// POST /api/admin/reset-password
+app.post('/api/admin/reset-password', async (req, res) => {
+  try {
+    const { token, newPassword } = req.body;
+    if (!token  !newPassword  newPassword.length < 4) {
+      return res.status(400).json({ message: 'Invalid token or password too short' });
+    }
+
+    const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
+
+    const admin = await adminsCollection.findOne({
+      key: 'main_admin',
+      resetToken: hashedToken,
+      resetTokenExpires: { $gt: Date.now() }
+    });
+
+    if (!admin) {
+      return res.status(400).json({ message: 'Invalid or expired reset token' });
+    }
+
+    const newHash = hashPassword(newPassword);
+    await adminsCollection.updateOne(
+      { key: 'main_admin' },
+      { $set: { passwordHash: newHash }, $unset: { resetToken: '', resetTokenExpires: '' } }
+    );
+
+    res.json({ success: true, message: 'Password updated permanently!' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+        
 app.get('/admin/errands', async (req, res) => {
     try {
         const db = client.db('SwiftLink');
