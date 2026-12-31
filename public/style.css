@@ -420,25 +420,64 @@ footer {
 .footer-logo span { color: var(--primary-color); }
 .footer-bottom { text-align: center; padding-top: 20px; font-size: 0.9rem; }
 
-/* --- Responsive Design (Mobile) --- */
+/* --- Mobile Navbar Fix --- */
 @media (max-width: 768px) {
+    .navbar, header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 18px;
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+    }
+
+    /* Keep logo compact on the left */
+    .logo h2, .logo {
+        font-size: 1.35rem;
+        margin: 0;
+    }
+
+    /* Hide links by default and slide them down as a dropdown */
     .nav-links {
-        display: none;
+        display: flex;
         flex-direction: column;
         position: absolute;
-        top: 60px;
+        top: 100%;
         left: 0;
         width: 100%;
-        background: var(--white);
-        padding: 20px;
-        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        padding: 16px 20px;
+        gap: 14px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+        z-index: 999;
     }
-    .nav-links.active { display: flex; }
-    .hamburger { display: block; }
-    .hero-content h1 { font-size: 2rem; }
-    .contact-grid { grid-template-columns: 1fr; }
-    .footer-content { flex-direction: column; gap: 20px; }
-    .track-container { flex-direction: column; }
+
+    /* Show dropdown only when hamburger is clicked (.active class) */
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* Show hamburger icon on the right */
+    .hamburger {
+        display: block;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #0b2b4a;
+        margin-left: auto;
+    }
 }
 .socials a:hover i {
     color: var(--primary-color); /* Turns orange on hover */
