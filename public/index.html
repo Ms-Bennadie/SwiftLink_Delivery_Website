@@ -209,59 +209,90 @@
 
 <!-- 7. About SwiftLink -->
 <section id="about" class="section">
-    <h2 class="section-title">About SwiftLink</h2>
-    <div class="about-content">
-        <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-bottom: 30px;">
-            <div style="flex: 1 1 300px; max-width: 450px;">
-                <img src="about.jpg" alt="SwiftLink Delivery Service" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
-            </div>
-            <div style="flex: 1 1 350px;">
-                <p style="font-weight: bold; color: #e67e22; font-size: 1.1rem;">Delivering Convenience. Connecting People. Moving Businesses Forward.</p>
-                <p>SwiftLink Delivery Service is a Ghanaian-owned delivery and logistics company committed to transforming how individuals, businesses and organisations move goods and access delivery services across Ghana.</p>
-                <p>Headquartered in Dawhenya, SwiftLink was established with a clear vision: to make logistics simpler, faster, safer and more accessible for everyone. We recognise that reliable delivery is an essential part of everyday life and business operations. That is why we place efficiency, professionalism, security and customer satisfaction at the heart of everything we do.</p>
-                <p>From document and parcel deliveries to food, groceries, medicine, personal shopping and general errands, we provide convenient solutions designed to meet the diverse needs of our customers. Whether serving individuals, small businesses, corporate organisations or online retailers, we are focused on delivering a dependable experience from pickup to drop-off.</p>
-                <p>Our ambition extends beyond conventional dispatch services. We are building a logistics network that connects customers, businesses, sellers and communities, creating opportunities for growth while making delivery services accessible across every region of Ghana.</p>
-            </div>
-        </div>
+  <h2 class="section-title" style="text-align:center; color:#0b2b4a;">About SwiftLink</h2>
 
-        <div style="margin-top: 30px;">
-            <h3 style="color: #0b2b4a;">Our Mission</h3>
-            <p>To provide reliable, efficient, secure and affordable delivery and logistics solutions that simplify everyday activities, support businesses and connect communities.</p>
-
-            <h3 style="color: #0b2b4a;">Our Vision</h3>
-            <p>To become one of Ghana’s most trusted and recognised delivery and logistics companies, known for innovation, operational excellence and outstanding customer service.</p>
-
-            <h3 style="color: #0b2b4a;">Our Core Values</h3>
-            <ul>
-                <li><strong>Reliability:</strong> We take responsibility for every delivery and strive to keep our promises.</li>
-                <li><strong>Speed and Efficiency:</strong> We value our customers’ time and work to ensure timely service.</li>
-                <li><strong>Integrity:</strong> We operate with honesty, transparency and accountability.</li>
-                <li><strong>Customer Satisfaction:</strong> Our customers remain at the centre of every decision we make.</li>
-                <li><strong>Innovation:</strong> We embrace modern solutions to improve logistics and make delivery more convenient.</li>
-            </ul>
-
-            <h3 style="color: #0b2b4a;">Leadership</h3>
-            <p><strong>Daniel Narh Assem</strong><br>Founder &amp; Chief Executive Officer (CEO)</p>
-            <p>SwiftLink was founded under the leadership of Daniel Narh Assem, whose vision is to build a dependable, customer-focused and innovative logistics company that addresses everyday delivery challenges in Ghana.</p>
-            <p>As Founder and CEO, he provides strategic direction and oversees the company’s growth, business development and operational vision. His commitment is to build a brand that goes beyond moving parcels — one that creates opportunities, supports businesses and makes logistics more accessible to individuals and organisations.</p>
-            <p>Under his leadership, SwiftLink continues to pursue its ambition of becoming a trusted name in Ghana’s delivery and logistics industry.</p>
-
-            <h3 style="color: #0b2b4a;">Why Choose SwiftLink?</h3>
-            <ul>
-                <li>Reliable and convenient delivery solutions.</li>
-                <li>Professional and customer-focused service.</li>
-                <li>Delivery of parcels, documents, food, groceries and essential items.</li>
-                <li>Support for individuals, businesses and online retailers.</li>
-                <li>Commitment to safe handling and timely deliveries.</li>
-                <li>Service coverage extending across Ghana.</li>
-            </ul>
-
-            <p style="text-align: center; font-weight: bold; color: #0b2b4a; margin-top: 25px;">
-                SwiftLink — Fast Pickups. Safe Drop-offs.<br>
-                <span style="font-weight: normal; color : #444;">We don’t just deliver items; we deliver convenience, confidence and connections.</span>
-            </p>
-        </div>
+  <div class="about-top-grid">
+    <!-- Interactive Tilt Photo Card -->
+    <div class="about-image-card" id="tiltCard">
+      <!-- Keep your current image src here -->
+      <img src="about.jpg" alt="Daniel Narh Assem - Founder & CEO of SwiftLink">
+      <div class="about-image-badge">
+        <strong>Daniel Narh Assem</strong>
+        <span>Founder &amp; CEO, SwiftLink Delivery</span>
+      </div>
     </div>
+
+    <!-- Unpacked Intro Text -->
+    <div class="about-intro-text">
+      <span class="about-tagline">Delivering Convenience. Connecting People. Moving Businesses Forward.</span>
+      <p>SwiftLink Delivery Service is a Ghanaian-owned delivery and logistics company committed to transforming how individuals, businesses and organisations move goods and access delivery services across Ghana.</p>
+      <p>Headquartered in Dawhenya, SwiftLink was established with a clear vision: to make logistics simpler, faster, safer and more accessible for everyone. We place efficiency, professionalism, security and customer satisfaction at the heart of everything we do.</p>
+      <p>From document and parcel deliveries to food, groceries, medicine, personal shopping and general errands, we provide convenient solutions designed to meet the diverse needs of our customers.</p>
+    </div>
+  </div>
+
+  <!-- Interactive Tabs: Mission / Vision / Leadership -->
+  <div class="about-tabs">
+    <div class="about-tab-buttons">
+      <button class="about-tab-btn active" onclick="showAboutTab('mission', this)">Our Mission</button>
+      <button class="about-tab-btn" onclick="showAboutTab('vision', this)">Our Vision</button>
+      <button class="about-tab-btn" onclick="showAboutTab('leadership', this)">Leadership</button>
+      <button class="about-tab-btn" onclick="showAboutTab('why', this)">Why Choose Us</button>
+    </div>
+
+    <!-- Mission Panel -->
+    <div id="tab-mission" class="about-tab-panel active">
+      <h3 style="color:#0b2b4a; margin-top:0;">Our Mission</h3>
+      <p style="color:#475569; line-height:1.75; margin:0;">
+        To provide reliable, efficient, secure and affordable delivery and logistics solutions that simplify everyday activities, support businesses and connect communities.
+      </p>
+    </div>
+
+    <!-- Vision Panel -->
+    <div id="tab-vision" class="about-tab-panel">
+      <h3 style="color:#0b2b4a; margin-top:0;">Our Vision</h3>
+      <p style="color:#475569; line-height:1.75; margin:0;">
+        To become one of Ghana’s most trusted and recognised delivery and logistics companies, known for innovation, operational excellence and outstanding customer service.
+      </p>
+    </div>
+
+    <!-- Leadership Panel -->
+    <div id="tab-leadership" class="about-tab-panel">
+      <h3 style="color:#0b2b4a; margin-top:0;">Leadership</h3>
+      <p><strong>Daniel Narh Assem</strong> — Founder &amp; Chief Executive Officer (CEO)</p>
+      <p>SwiftLink was founded under the leadership of Daniel Narh Assem, whose vision is to build a dependable, customer-focused and innovative logistics company that addresses everyday delivery challenges in Ghana.</p>
+      <p>As Founder and CEO, he provides strategic direction and oversees the company’s growth, business development and operational vision. His commitment is to build a brand that goes beyond moving parcels — one that creates opportunities, supports businesses and makes logistics more accessible to individuals and organisations.</p>
+    </div>
+
+    <!-- Why Choose Us Panel -->
+    <div id="tab-why" class="about-tab-panel">
+      <h3 style="color:#0b2b4a; margin-top:0;">Why Choose SwiftLink?</h3>
+      <div class="about-cards-grid">
+        <div class="about-mini-card"><strong>✔ Reliable Solutions</strong><p>Reliable and convenient delivery options tailored to your needs.</p></div>
+          <div class="about-mini-card"><strong>✔ Professional Service</strong><p>Customer-focused, courteous and dependable riders.</p></div>
+        <div class="about-mini-card"><strong>✔ Wide Range of Items</strong><p>Parcels, documents, food, groceries and essential items.</p></div>
+        <div class="about-mini-card"><strong>✔ Business Support</strong><p>Support for individuals, businesses and online retailers.</p></div>
+        <div class="about-mini-card"><strong>✔ Safe &amp; Timely</strong><p>Commitment to safe handling and on-time deliveries.</p></div>
+        <div class="about-mini-card"><strong>✔ Nationwide Reach</strong><p>Service coverage extending across Ghana.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Values Cards (Always visible, unpacked into hover cards) -->
+  <h3 style="color:#0b2b4a; text-align:center; margin-bottom:18px;">Our Core Values</h3>
+  <div class="about-cards-grid" style="margin-bottom:35px;">
+    <div class="about-mini-card"><strong>Reliability</strong><p>We take responsibility for every delivery and strive to keep our promises.</p></div>
+    <div class="about-mini-card"><strong>Speed and Efficiency</strong><p>We value our customers’ time and work to ensure timely service.</p></div>
+    <div class="about-mini-card"><strong>Integrity</strong><p>We operate with honesty, transparency and accountability.</p></div>
+    <div class="about-mini-card"><strong>Customer Satisfaction</strong><p>Our customers remain at the centre of every decision we make.</p></div>
+    <div class="about-mini-card"><strong>Innovation</strong><p>We embrace modern solutions to improve logistics and make delivery more convenient.</p></div>
+  </div>
+
+  <!-- Closing Slogan -->
+  <div style="text-align:center; padding:24px; background:#0b2b4a; color:#ffffff; border-radius:12px;">
+    <strong style="font-size:1.15rem; color:#e67e22;">SwiftLink — Fast Pickups. Safe Drop-offs.</strong>
+    <p style="margin:6px 0 0; color:#cbd5e1;">We don’t just deliver items; we deliver convenience, confidence and connections.</p>
+  </div>
 </section>
 
     <!-- 8. Delivery Rates -->
