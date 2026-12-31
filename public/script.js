@@ -350,14 +350,21 @@ window.addEventListener('scroll', () => {
 });
 
 // --- Interactive About Tabs ---
-function showAboutTab(tabName, btn) {
-  document.querySelectorAll('.about-tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.about-tab-btn').forEach(b => b.classList.remove('active'));
+window.showAboutTab = function (tabName, btn) {
+  const panels = document.querySelectorAll('.about-tab-panel');
+  const buttons = document.querySelectorAll('.about-tab-btn');
 
-  const panel = document.getElementById('tab-' + tabName);
-  if (panel) panel.classList.add('active');
-  if (btn) btn.classList.add('active');
-}
+  panels.forEach(panel => panel.classList.remove('active'));
+  buttons.forEach(button => button.classList.remove('active'));
+
+  const targetPanel = document.getElementById('tab-' + tabName);
+  if (targetPanel) {
+    targetPanel.classList.add('active');
+  }
+  if (btn) {
+    btn.classList.add('active');
+  }
+};
 
 // --- 3D Tilt Animation on About Photo ---
 const tiltCard = document.getElementById('tiltCard');
