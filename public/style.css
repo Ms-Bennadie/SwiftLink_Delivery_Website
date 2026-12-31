@@ -72,20 +72,203 @@ ul { list-style: none; }
 .nav-links a:hover { color: var(--primary-color); }
 .hamburger { display: none; font-size: 1.5rem; cursor: pointer; }
 
-/* --- Hero Section --- */
+/* --- Hero Section (Interactive Live Network & Animations) --- */
 .hero {
-    height: 80vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1920&q=80') center/cover;
+    position: relative;
+    min-height: 85vh;
+    height: auto;
+    background: radial-gradient(circle at 50% 35%, #162a45 0%, #0b1c30 60%, #071322 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: var(--white);
-    padding: 0 20px;
+    color: var(--white, #ffffff);
+    padding: 80px 20px 60px;
+    overflow: hidden;
 }
-.hero-content h1 { font-size: 3rem; margin-bottom: 10px; }
-.hero-content p { font-size: 1.2rem; margin-bottom: 20px; }
-.hero-buttons { display: flex; gap: 15px; justify-content: center; }
+
+/* Animated Network Canvas / SVG Map */
+.hero-map-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: auto;
+    opacity: 0.75;
+    transition: opacity 0.4s ease;
+}
+.hero-map-bg:hover {
+    opacity: 1;
+}
+
+/* Glowing Hub Nodes on the map */
+.hub-node {
+    fill: #38bdf8;
+    filter: drop-shadow(0 0 6px #38bdf8);
+    transition: transform 0.3s ease, fill 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.hub-node:hover,
+.hub-node.active {
+    fill: #f97316;
+    filter: drop-shadow(0 0 14px #f97316);
+    transform: scale(1.6);
+}
+
+.hub-label {
+    fill: #94a3b8;
+    font-size: 11px;
+    font-family: 'Segoe UI', sans-serif;
+    pointer-events: none;
+    transition: fill 0.3s ease, font-weight 0.3s ease;
+}
+.hub-label.active {
+    fill: #ffffff;
+    font-weight: bold;
+}
+
+/* Pulsing connection lines */
+.hub-line {
+    stroke: rgba(56, 189, 248, 0.22);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 6;
+    animation: dashFlow 12s linear infinite;
+}
+@keyframes dashFlow {
+    to { stroke-dashoffset: -120; }
+}
+
+/* Hero Content layered above the map */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Top Pill Badge */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin-bottom: 22px;
+}
+.hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    background: #f97316;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #f97316;
+    animation: pulseDot 1.8s infinite;
+}
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    font-weight: 800;
+}
+.hero-content p {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* Hero Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.hero-btn-primary {
+    background: #f97316;
+    color: #ffffff;
+    padding: 15px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.6);
+}
+.hero-btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    padding: 15px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+.hero-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+}
+
+/* Cursor hint */
+.hero-hint {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: 18px;
+}
+.hero-hint i {
+    color: #f97316;
+    margin-right: 6px;
+}
+
+/* Live Stats Bar at bottom of Hero */
+.hero-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 50px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+}
+.hero-stat h3 {
+    font-size: 2rem;
+    color: #f97316;
+    margin: 0;
+}
+.hero-stat p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin: 4px 0 0;
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.2rem; }
+    .hero-stats { gap: 24px; }
+}
 
 /* --- Forms --- */
 .form-container, .contact-form {
