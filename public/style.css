@@ -438,6 +438,8 @@ footer {
     .hamburger {
         display: block;
         margin-left: auto;
+        z-index: 10000;
+        position: relative;
     }
 
     .nav-links {
@@ -461,9 +463,11 @@ footer {
 
     /* When hamburger is clicked (.active added by script.js) */
     .nav-links.active {
-        max-height: 450px;
+        max-height: 500px;
         opacity: 1;
         padding: 12px 20px 20px;
+        visibility: visible;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     }
 
     .nav-links li {
