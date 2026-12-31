@@ -1,18 +1,33 @@
-// --- Mobile Menu Toggle ---
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
+// --- Mobile Menu Toggle (Robust) ---
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
 
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
+  if (hamburger && navLinks) {
+    hamburger.style.cursor = 'pointer';
+    hamburger.style.zIndex = '10000';
+    hamburger.style.position = 'relative';
+
+    hamburger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      navLinks.classList.toggle('active');
     });
-}
 
-// Close menu when a link is clicked
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
+    // Close when clicking any link inside the menu
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
         navLinks.classList.remove('active');
+      });
     });
+
+    // Close when tapping outside the menu
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+        navLinks.classList.remove('active');
+      }
+    });
+  }
 });
 
 const deliveryForm = document.getElementById('deliveryForm');
