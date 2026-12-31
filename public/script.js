@@ -348,3 +348,33 @@ window.addEventListener('scroll', () => {
     }
   });
 });
+
+// --- Interactive About Tabs ---
+function showAboutTab(tabName, btn) {
+  document.querySelectorAll('.about-tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.about-tab-btn').forEach(b => b.classList.remove('active'));
+
+  const panel = document.getElementById('tab-' + tabName);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// --- 3D Tilt Animation on About Photo ---
+const tiltCard = document.getElementById('tiltCard');
+if (tiltCard) {
+  tiltCard.addEventListener('mousemove', (e) => {
+    const rect = tiltCard.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -7;
+    const rotateY = ((x - centerX) / centerX) * 7;
+
+    tiltCard.style.transform = perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02);
+  });
+
+  tiltCard.addEventListener('mouseleave', () => {
+    tiltCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+  });
+}
