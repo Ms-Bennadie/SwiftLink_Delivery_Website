@@ -299,3 +299,37 @@ if (svg && groups.length > 0) {
     });
   });
 }
+// --- Navbar Scroll Effect ---
+const navbar = document.querySelector('.navbar') || document.querySelector('header');
+
+if (navbar) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+}
+
+// --- Active Link Highlight on Scroll ---
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navAnchors.forEach(link => {
+    link.classList.remove('active');
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#') && href === #${current}) {
+      link.classList.add('active');
+    }
+  });
+});
