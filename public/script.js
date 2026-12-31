@@ -265,3 +265,37 @@ if (errandForm) {
         }
     });
 }
+// --- Interactive Hero Map Highlight ---
+const svg = document.querySelector('.hero-map-bg');
+const groups = document.querySelectorAll('.hub-group');
+
+if (svg && groups.length > 0) {
+  svg.addEventListener('mousemove', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const mouseX = ((e.clientX - rect.left) / rect.width) * 1000;
+    const mouseY = ((e.clientY - rect.top) / rect.height) * 600;
+
+    groups.forEach(group => {
+      const circle = group.querySelector('.hub-node');
+      const label = group.querySelector('.hub-label');
+      const cx = parseFloat(circle.getAttribute('cx'));
+      const cy = parseFloat(circle.getAttribute('cy'));
+      const dist = Math.hypot(mouseX - cx, mouseY - cy);
+
+      if (dist < 120) {
+        circle.classList.add('active');
+        label.classList.add('active');
+      } else {
+        circle.classList.remove('active');
+        label.classList.remove('active');
+      }
+    });
+  });
+
+  svg.addEventListener('mouseleave', () => {
+    groups.forEach(g => {
+      g.querySelector('.hub-node').classList.remove('active');
+      g.querySelector('.hub-label').classList.remove('active');
+    });
+  });
+}
