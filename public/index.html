@@ -31,14 +31,62 @@
 
     <!-- 1. Homepage / Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Fast, Safe & Reliable Delivery</h1>
-            <p>Your trusted partner for parcel, food, and business deliveries in Accra and beyond.</p>
-            <div class="hero-buttons">
-                <a href="#book" class="btn btn-primary">Request a Delivery</a>
-                <a href="#track" class="btn btn-secondary">Track Your Parcel</a>
-            </div>
-        </div>
+         <!-- Interactive Network Map SVG -->
+  <svg class="hero-map-bg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- Connection lines between cities -->
+    <line class="hub-line" x1="180" y1="260" x2="520" y2="290" />
+    <line class="hub-line" x1="520" y1="290" x2="780" y2="250" />
+    <line class="hub-line" x1="520" y1="290" x2="450" y2="430" />
+    <line class="hub-line" x1="520" y1="290" x2="620" y2="180" />
+    <line class="hub-line" x1="180" y1="260" x2="450" y2="430" />
+    <line class="hub-line" x1="780" y1="250" x2="450" y2="430" />
+
+    <!-- Hubs -->
+    <g class="hub-group" data-city="Kumasi">
+      <circle class="hub-node" cx="180" cy="260" r="7" />
+      <text class="hub-label" x="130" y="285">Kumasi</text>
+    </g>
+
+    <g class="hub-group" data-city="Accra">
+      <circle class="hub-node" cx="520" cy="290" r="8" />
+      <text class="hub-label" x="490" y="270">Accra</text>
+    </g>
+
+    <g class="hub-group" data-city="Dawhenya">
+      <circle class="hub-node" cx="780" cy="250" r="7" />
+      <text class="hub-label" x="730" y="280">Dawhenya</text>
+    </g>
+
+    <g class="hub-group" data-city="Spintex">
+      <circle class="hub-node" cx="450" cy="430" r="7" />
+      <text class="hub-label" x="420" y="460">Spintex</text>
+    </g>
+
+    <g class="hub-group" data-city="Tema">
+      <circle class="hub-node" cx="620" cy="180" r="6" />
+      <text class="hub-label" x="590" y="165">Tema</text>
+    </g>
+  </svg>
+
+  <!-- Hero Foreground Content -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Headquartered in Dawhenya • Serving All Ghana
+    </div>
+
+    <h1>Fast, Safe &amp; Reliable Delivery</h1>
+    <p>Your trusted partner for parcel, food, and business deliveries in Accra and beyond.</p>
+
+    <div class="hero-buttons">
+      <a href="#book" class="hero-btn-primary">
+        <i class="fa-regular fa-paper-plane"></i> Request a Delivery
+      </a>
+      <a href="#track" class="hero-btn-secondary">
+        <i class="fa-solid fa-location-dot"></i> Track Your Parcel
+      </a>
+    </div>
+  </div>
     </section>
 
     <!-- 2. Book a Delivery -->
